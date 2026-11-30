@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>腹筋を割る12週間</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 体育会系コーチの指導カード。短く、断定的、でも嘘はつかない
+   IDEA: ジムの出席スタンプカード。毎日のチェックが腹筋6ブロックに溜まっていく
+   PICTURE: 胴体シルエットの6パック。2週間ごとに1ブロックが赤く満ちる
+   COLOUR and TYPE: 白地・墨黒・トマト赤の差し色、肌色の補助。Dela Gothic One + Noto Sans JP、数字はOswald
+   LAYOUT: 上に今日のカード（6パック＋今日のメニュー）、下に食事ルール・体の記録・事実 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f0ec);--sub:light-dark(#6b6b6b,#a8a39c);--line:light-dark(#e6e2dc,#2c2a28);--card:light-dark(#f7f4f0,#1c1b1a);--red:#ff3d2e;--skin:light-dark(#efd6bd,#3a2e25);--skin2:light-dark(#e2bd98,#4a3a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-bottom:180px;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-family:"Dela Gothic One","Noto Sans JP",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px);margin-bottom:14px}
+.num{font-family:Oswald,sans-serif;font-weight:700}
+.top{border-top:10px solid var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:22px}
+.torso{background:var(--card);border-radius:22px;padding:18px;text-align:center}
+.torso svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.day{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:6px}
+.day .num{font-size:clamp(44px,9vw,64px);line-height:1}
+.day small{color:var(--sub);font-size:14px}
+.phase{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700}
+.today h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.today h2 span{font:500 14px "Noto Sans JP";color:var(--sub)}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list li{border-bottom:1px solid var(--line)}
+.list label{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 2px;cursor:pointer}
+.list input{appearance:none;width:28px;height:28px;flex:none;border:2.5px solid var(--ink);border-radius:8px;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.list input:checked{background:var(--red);border-color:var(--red)}
+.list input:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.list input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.list .t{flex:1;font-weight:700}
+.gym{background:var(--red);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:12px;font-size:14px}.gym b{display:block;font-size:16px}.gym.home{background:var(--card);color:var(--ink)}
+.tbtn{min-height:36px;padding:0 14px;font-size:14px;border-radius:99px;margin:0 6px 8px 0}
+.timer{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);padding:16px max(5vw,16px) calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s}
+.timer.open{transform:none}
+.timer .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.timer .nm{font-weight:700;font-size:15px}.timer .st{font-size:14px;opacity:.8}
+.timer .big{font-family:Oswald;font-weight:700;font-size:clamp(56px,16vw,88px);line-height:1;grid-row:span 2;text-align:right;white-space:nowrap}
+.timer .big.work{color:var(--red)}
+.timer .bar{grid-column:1/-1;height:6px;background:rgba(127,127,127,.35);border-radius:3px;overflow:hidden}.timer .bar i{display:block;height:100%;background:var(--red);width:0}
+.timer .tempo{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}.timer .tempo span{opacity:.8;margin-right:4px}.timer .tempo button{min-height:38px;padding:0 12px;font-size:14px;border-radius:99px;border-width:1.5px}.timer .tempo button.on{background:var(--bg);color:var(--ink)}
+.timer .ctl{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.timer button{border-color:var(--bg);color:var(--bg)}.timer button.p{background:var(--red);border-color:var(--red);color:#fff}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pics figure{margin:0;background:var(--card);border-radius:12px;padding:8px 10px 10px}
+.pic{width:100%;max-width:260px;height:auto;display:block;margin:0 auto 4px}
+.pics figcaption{font-size:14px;color:var(--ink)}
+.robar{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:14px}.robar b{display:block;font-size:15px}
+.sharebar{font-size:13px;color:var(--sub);margin-bottom:12px}.sharebar span{margin-left:8px;font-weight:700;color:var(--ink)}
+[hidden]{display:none!important}
+.ro .list input{pointer-events:none}.ro #logForm,.ro .foot,.ro td button,.ro .form+.cap{display:none}
+.seg{display:flex;gap:6px;margin-bottom:8px}.seg button{min-height:38px;font-size:14px;padding:0 14px;border-radius:99px;border-width:1.5px}.seg button.on{background:var(--ink);color:var(--bg)}.ro .seg{display:none}
+.how{padding:0 0 14px 0;font-size:14px;color:var(--sub)}.how p{margin:0 0 6px}.how a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;margin:0 6px 6px 0;border-radius:99px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}.how a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.list .r{font-family:Oswald;font-weight:500;white-space:nowrap;color:var(--sub)}
+.list input:checked~.t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.cap{font-size:13px;color:var(--sub);margin:10px 0 0}
+.sec{margin-top:26px}.sec h3{font-size:17px;margin:0 0 4px}
+.rest{background:var(--card);border-radius:14px;padding:16px;font-weight:700}
+.nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+button{font:700 15px "Noto Sans JP";min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.p{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-top:16px}
+.strip i{aspect-ratio:1;border-radius:4px;background:var(--line);position:relative}
+.strip i.on{background:var(--red)}.strip i.half{background:color-mix(in srgb,var(--red) 40%,var(--line))}
+.strip i.now{outline:2px solid var(--ink);outline-offset:1px}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rule .num{font-size:clamp(34px,6vw,48px);color:var(--red);line-height:1;white-space:nowrap}
+.rule .num small{font-size:.45em}
+.rule b{display:block;margin:8px 0 4px;font-size:17px}
+.rule p{margin:0;font-size:15px;opacity:.85}
+.calc{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.calc input{width:90px}
+input[type=number],input[type=date],input[type=email],input[type=password]{font:16px "Noto Sans JP";min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.dark input{border-color:#555}
+.log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,40px)}
+.form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.form label{display:grid;gap:4px;font-size:13px;color:var(--sub)}
+.form input{width:120px}
+.fig{position:relative;min-height:220px;background:var(--card);border-radius:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-size:14px;padding:20px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--sub);font-weight:500}
+td button{min-height:32px;padding:0 10px;font-size:13px;border-width:1.5px}
+.delta{font-family:Oswald;font-size:15px;margin-top:8px}
+.facts ol{margin:0;padding-left:1.3em;display:grid;gap:12px;max-width:70ch}
+.facts b{display:block}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--sub);font-size:14px}
+@media(max-width:760px){.hero,.log{grid-template-columns:minmax(0,1fr)}.dark .rules{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:height .6s ease,y .6s ease}}
+</style>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+
+<section class="band top">
+<div class="wrap">
+<div class="robar" id="roBar" hidden><b>友達の進捗を見ています（閲覧のみ）</b><span id="roMsg">読み込み中…</span></div>
+<div class="sharebar" id="shareBar" hidden>記録はクラウドに保存され、このページのリンクを開いた人は誰でも見られます。<span id="sync"></span></div>
+<h1>腹筋を割る12週間<span style="color:var(--red)">・本気</span></h1>
+<div class="hero">
+  <div class="torso">
+    <svg id="abs" viewBox="0 0 240 300" role="img" aria-label="腹筋6ブロックの進み具合"></svg>
+    <div class="day"><span class="num" id="dayNum">1</span><small>/ 84日目</small></div>
+    <span class="phase" id="phase">基礎期</span>
+    <div class="strip" id="strip" aria-label="今週と来週の達成"></div>
+    <p class="cap">2週間ごとに1ブロック。毎日のチェックで赤く満ちる</p>
+  </div>
+  <div class="today">
+    <h2>今日のメニュー <span id="dateLbl"></span></h2>
+    <div id="menu"></div>
+    <div class="sec">
+      <h3>毎日の習慣</h3>
+      <ul class="list" id="habits"></ul>
+    </div>
+    <div class="nav">
+      <button id="prev" aria-label="前の日">← 前日</button>
+      <button id="todayBtn">今日</button>
+      <button id="next" aria-label="次の日">翌日 →</button>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<h2>割れるかどうかは、食事で決まる</h2>
+<div class="rules">
+  <div class="rule"><div class="num">−500<small>kcal</small></div><b>毎日500kcal減らす。これ以上は削らない</b><p>週に体重の約0.7〜1%減が上限。もっと削ると筋肉が落ちて、割れても薄い腹になる。</p></div>
+  <div class="rule"><div class="num">×1.6〜2<small>g</small></div><b>体重×1.6〜2gのたんぱく質</b><p>減量中に腹筋を残すため。肉・魚・卵・豆腐・プロテインで分けて摂る。</p></div>
+  <div class="rule"><div class="num">7<small>時間</small></div><b>睡眠は7時間以上</b><p>寝不足は食欲が増えて筋肉の回復も遅れる。夜ふかしは減量の敵。</p></div>
+</div>
+<div class="calc">
+  <span>体重</span><input type="number" id="bw" inputmode="decimal" min="30" max="200" step="0.1" aria-label="体重kg"><span>kg →</span>
+  <span>たんぱく質 <b class="num" id="pro" style="color:var(--red);font-size:22px">—</b> g / 日</span>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap log">
+  <div>
+    <h2>体の記録</h2>
+    <form class="form" id="logForm">
+      <label>日付<input type="date" id="lDate" required></label>
+      <label>体重 kg<input type="number" id="lW" inputmode="decimal" step="0.1" min="30" max="200"></label>
+      <label>腹囲 cm<input type="number" id="lWaist" inputmode="decimal" step="0.1" min="40" max="160"></label>
+      <button class="p" type="submit">記録</button>
+    </form>
+    <p class="cap">トレーニングルームの日（火・水・金）、着いてすぐ（運動前）に測る。服装と時間帯をそろえる。体重は水分で1日±1kgぶれるので、1回ごとではなく週の平均で見る。腹囲はへその高さで、メジャーを持っていって同じ日に。</p>
+    <div class="delta" id="delta"></div>
+    <table><thead><tr><th>日付</th><th>体重</th><th>腹囲</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <div>
+    <div class="fig" id="fig"><svg id="chart"></svg><div class="empty" id="empty">2回以上記録すると<br>体重と腹囲の推移がここに出ます</div></div>
+  </div>
+</div>
+</section>
+
+<section class="band facts" style="background:var(--card)">
+<div class="wrap">
+<h2>「確実に」割るための4つの事実</h2>
+<ol>
+  <li><b>腹筋は誰でもすでに割れている。</b>見えないのは上に脂肪が乗っているから。男性なら体脂肪率およそ10〜13%前後で線が見え始める（個人差あり）。</li>
+  <li><b>部分痩せはできない。</b>腹筋運動でお腹の脂肪だけが落ちることはない。脂肪を落とすのは食事、腹筋を厚くするのがトレーニング。</li>
+  <li><b>腹筋も筋肉なので、負荷を上げ続ける。</b>このプランは4週ごとに種目と回数が上がる。楽になったら回数より「ゆっくり・止める」で強くする。腰が痛むならその種目は中止。痛みを我慢すると12週走り切れなくなる。</li>
+  <li><b>12週で見え方は大きく変わるが、何日で割れるかはスタート時の体脂肪次第。</b>腹囲が減っていれば正しく進んでいる。体重より腹囲を見る。</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="authBox" hidden style="padding-bottom:0">
+<div class="wrap">
+<form class="form" id="loginForm"><label>本人ログイン：メール<input type="email" id="lgEmail" autocomplete="username" style="width:200px"></label><label>パスワード<input type="password" id="lgPass" autocomplete="current-password" style="width:160px"></label><button type="submit">ログイン</button><span id="loginMsg" class="cap"></span></form>
+<div id="logoutRow" class="cap" hidden>本人としてログイン中 <button id="logout" type="button">ログアウト</button></div>
+</div>
+</section>
+<section class="band">
+<div class="wrap foot">
+  <label>開始日 <input type="date" id="start"></label>
+  <button id="reset">記録をすべて消す</button>
+  <span id="confirmBox"></span>
+</div>
+</section>
+
+<div class="timer" id="timer" role="dialog" aria-label="タイマー"><div class="in">
+<div class="nm" id="tName"></div><div class="big" id="tBig">0</div>
+<div class="st" id="tStage"></div>
+<div class="bar"><i id="tBar"></i></div>
+<div class="tempo" id="tTempo" hidden><span>テンポ</span><button data-tempo="0">ゆっくり</button><button data-tempo="1">ふつう</button><button data-tempo="2">はやい</button></div>
+<div class="ctl"><button class="p" id="tMain">一時停止</button><button id="tSkip">次へ</button><button id="tClose">閉じる</button></div>
+</div></div>
+<script>
+{
+const KEY='abs12v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+let S=load();
+S.days=S.days||{};S.log=S.log||[];
+let DB=null,OWN=true,RO=false,SYNC={busy:false,again:false,t:null};
+const pushRemote=async()=>{if(!DB||!OWN||RO)return;if(SYNC.busy){SYNC.again=true;return}SYNC.busy=true;try{const r=await DB.from('progress').upsert({id:1,data:{start:S.start,days:S.days,log:S.log,bw:S.bw||''},updated_at:new Date().toISOString()});if(r.error)throw r.error;setSync('同期済み')}catch(e){setSync('同期できませんでした（この端末には保存済み）')}SYNC.busy=false;if(SYNC.again){SYNC.again=false;pushRemote()}};
+const setSync=t=>{const el=document.getElementById('sync');if(el)el.textContent=t};
+const save=()=>{if(RO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(DB&&OWN){clearTimeout(SYNC.t);setSync('保存中…');SYNC.t=setTimeout(()=>{SYNC.t=null;pushRemote()},800)}};
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(!S.start){S.start=key(new Date());save()}
+let view=key(new Date());let CUR=[];
+
+const TIP={
+'プランク':['肘とつま先で支え、頭からかかとまで一直線。お尻を上げない・下げない','プランク 正しいやり方'],
+'クランチ':['背中を丸めて肩甲骨が床から浮いたら2秒止める。首は引っ張らない','クランチ 腹筋 やり方'],
+'レッグレイズ':['仰向けで脚をそろえて上げ下げ。腰が床から浮かない範囲で','レッグレイズ やり方'],
+'デッドバグ':['仰向けで手足を上げ、対角の手と脚をゆっくり伸ばす。腰は床に押しつける','デッドバグ やり方'],
+'マウンテンクライマー':['腕立ての姿勢で、膝を交互に胸へ素早く引きつける','マウンテンクライマー やり方'],
+'バーピー':['しゃがむ→両脚を後ろへ→戻す→ジャンプ。20秒は本当に全力で','バーピー タバタ やり方'],
+'リバースクランチ':['仰向けで膝を胸へ引き寄せ、お尻を床から少し浮かせる','リバースクランチ やり方'],
+'バイシクルクランチ':['対角の肘と膝を近づけるように上体をひねる。脇腹を使う','バイシクルクランチ やり方'],
+'サイドプランク':['横向きで肘を肩の真下につき、体を一直線に保つ','サイドプランク やり方'],
+'膝コロ':['膝立ちでアブローラーを前へ転がす。腰が反らない所まで','アブローラー 膝コロ やり方'],
+'重り付きクランチ':['ダンベルやプレートを胸に抱えてクランチ。トレーニングルームの日に','ウエイト クランチ やり方'],
+'片手片足プランク':['プランクから対角の手と足を浮かせ、体がねじれないように耐える','片手片足 プランク やり方'],
+'スロー・マウンテンクライマー':['腕立ての姿勢で膝を胸へ。足は床にそっと置き、音を立てない','x'],
+'静かなバーピー':['しゃがむ→片足ずつ後ろへ→片足ずつ戻す→つま先立ちで両手を上へ。跳ばない','x'],
+'スクワット＋かかと上げ':['深くしゃがみ、立ち上がったらつま先立ちまで伸びる。跳ばずに速く','x'],
+'ジャンプスクワット':['スクワットからそのまま真上へジャンプ。着地は膝を柔らかく','ジャンプスクワット やり方']
+};
+
+// ---- exercise illustrations: each pose = {h:[headX,headY], b:[neck,hip], l:[[...polyline],...]}; g = ghost (start) pose
+const P=(h,b,...l)=>({h,b,l});
+const FIG={
+'プランク':{p:P([27,51],[[37,55],[92,66]],[37,55,37,78,16,78],[92,66,118,72,146,77]),hold:1},
+'クランチ':{g:P([40,72],[[52,75],[92,75]],[52,75,58,62,48,68],[92,75,110,52,130,78]),p:P([52,52],[[63,60],[92,75]],[63,60,64,44,54,50],[92,75,110,52,130,78])},
+'重り付きクランチ':{g:P([40,72],[[52,75],[92,75]],[52,75,70,70],[92,75,110,52,130,78]),p:P([52,52],[[63,60],[92,75]],[63,60,74,58],[92,75,110,52,130,78]),w:1},
+'レッグレイズ':{g:P([30,73],[[42,76],[92,76]],[42,76,66,78],[92,76,118,74,144,72]),p:P([30,73],[[42,76],[92,76]],[42,76,66,78],[92,76,100,52,106,26])},
+'デッドバグ':{p:P([32,72],[[44,75],[94,75]],[44,75,46,56,47,38],[44,75,30,66,14,58],[94,75,98,52,122,52],[94,75,120,71,146,69]),a:P([32,72],[[44,75],[94,75]],[44,75,30,66,14,58],[44,75,46,56,47,38],[94,75,120,71,146,69],[94,75,98,52,122,52])},
+'マウンテンクライマー':{p:P([30,40],[[40,46],[95,56]],[40,46,42,62,42,78],[95,56,120,67,146,78],[95,56,66,60,82,74]),a:P([30,40],[[40,46],[95,56]],[40,46,42,62,42,78],[95,56,66,60,82,74],[95,56,120,67,146,78]),fast:1},
+'リバースクランチ':{g:P([30,73],[[42,76],[90,76]],[42,76,66,78],[90,76,106,56,128,74]),p:P([30,73],[[42,76],[86,68]],[42,76,66,78],[86,68,72,44,96,36])},
+'バイシクルクランチ':{p:P([50,52],[[60,60],[94,76]],[60,60,76,50,62,46],[94,76,82,48,104,50],[94,76,120,70,148,66]),a:P([50,52],[[60,60],[94,76]],[60,60,70,44,56,46],[94,76,120,70,148,66],[94,76,82,48,104,50])},
+'サイドプランク':{p:P([37,35],[[45,40],[92,58]],[45,40,45,78,32,78],[45,40,46,22,47,6],[92,58,118,67,146,77]),hold:1},
+'膝コロ':{g:P([78,22],[[80,32],[86,58]],[80,32,74,52,66,70],[86,58,96,78,126,78]),p:P([36,47],[[46,52],[86,62]],[46,52,32,64,22,72],[86,62,96,78,126,78]),roll:1},
+'片手片足プランク':{hold:1,p:P([30,40],[[40,46],[95,56]],[40,46,42,62,42,78],[40,46,22,44,6,42],[95,56,120,67,146,78],[95,56,122,52,148,48])},
+'スロー・マウンテンクライマー':{p:P([30,40],[[40,46],[95,56]],[40,46,42,62,42,78],[95,56,120,67,146,78],[95,56,66,60,82,74]),a:P([30,40],[[40,46],[95,56]],[40,46,42,62,42,78],[95,56,66,60,82,74],[95,56,120,67,146,78])},
+'スクワット＋かかと上げ':{g:P([70,40],[[75,50],[88,64]],[75,50,58,58],[75,50,60,62],[88,64,70,66,76,80],[88,64,72,70,80,80]),p:P([80,18],[[80,31],[80,53]],[80,31,64,20],[80,31,96,20],[80,53,77,66,76,78],[80,53,83,66,84,78])},
+'静かなバーピー':{static:1,g:P([22,14],[[22,24],[22,48]],[22,24,18,46],[22,48,18,64,18,80],[22,48,26,64,26,80]),p:P([132,15],[[132,30],[132,52]],[132,30,113,18],[132,30,151,18],[132,52,130,66,130,78],[132,52,134,66,134,78]),x:'<g opacity=".55"><circle cx="58" cy="62" r="5" fill="var(--ink)"/><polyline points="64,65 100,69" stroke="var(--red)" stroke-width="5" stroke-linecap="round" fill="none"/><polyline points="64,65 64,79" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/><polyline points="100,69 112,79" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/></g><path d="M38 44 L52 56 M108 60 L122 48" stroke="var(--sub)" stroke-width="2" fill="none" stroke-dasharray="3 4"/>'},
+'ジャンプスクワット':{g:P([70,40],[[75,50],[88,64]],[75,50,58,58],[75,50,60,62],[88,64,70,66,76,80],[88,64,72,70,80,80]),p:P([80,12],[[80,25],[80,47]],[80,25,62,10],[80,25,98,10],[80,47,76,59,72,71],[80,47,84,59,88,71]),fast:1},
+'バーピー':{static:1,g:P([22,14],[[22,24],[22,48]],[22,24,18,46],[22,48,18,64,18,80],[22,48,26,64,26,80]),p:P([132,14],[[132,27],[132,49]],[132,27,114,12],[132,27,150,12],[132,49,128,61,126,73],[132,49,136,61,138,73]),x:'<g opacity=".55"><circle cx="58" cy="62" r="5" fill="var(--ink)"/><polyline points="64,65 100,69" stroke="var(--red)" stroke-width="5" stroke-linecap="round" fill="none"/><polyline points="64,65 64,79" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/><polyline points="100,69 112,79" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/></g><path d="M38 40 Q46 30 52 52 M108 52 Q112 32 122 30" stroke="var(--sub)" stroke-width="2" fill="none" stroke-dasharray="3 4"/>'}
+};
+const pose=(q,op,abs)=>`<g opacity="${op}">${q.l.map(l=>{let pts='';for(let i=0;i<l.length;i+=2)pts+=l[i].toFixed(1)+','+l[i+1].toFixed(1)+' ';return `<polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`}).join('')}<line x1="${q.b[0][0]}" y1="${q.b[0][1]}" x2="${q.b[1][0]}" y2="${q.b[1][1]}" stroke="var(--red)" stroke-width="${abs||7}" stroke-linecap="round"/><circle cx="${q.h[0]}" cy="${q.h[1]}" r="7" fill="var(--ink)"/></g>`;
+const mix=(A,B,t)=>{const m=(a,b)=>a+(b-a)*t;return {h:[m(A.h[0],B.h[0]),m(A.h[1],B.h[1])],b:[[m(A.b[0][0],B.b[0][0]),m(A.b[0][1],B.b[0][1])],[m(A.b[1][0],B.b[1][0]),m(A.b[1][1],B.b[1][1])]],l:A.l.map((l,i)=>l.map((v,j)=>m(v,B.l[i][j])))}};
+const frame=(k,ph)=>{
+  const f=FIG[k];if(!f)return '';
+  const tri=x=>{const u=x%1;return u<.5?u*2:2-u*2};
+  const ease=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+  if(f.static)return (f.g?pose(f.g,.25):'')+(f.x||'')+pose(f.p,1);
+  if(f.hold){const w=7+2.5*Math.sin(ph*Math.PI*2);return pose(f.p,1,w)}
+  const A=f.g||f.p,B=f.a||f.p;
+  let t=ease(tri(ph*(f.fast?1.6:1)));
+  if(!f.g&&!f.a)t=0;
+  const q=f.g?mix(f.g,f.p,t):mix(f.p,f.a,t);
+  let ex='';
+  if(f.roll){const l=q.l[0];ex=`<circle cx="${(l[4]-4).toFixed(1)}" cy="75" r="7" fill="none" stroke="var(--red)" stroke-width="4"/>`}
+  if(f.w){const l=q.l[0];ex=`<rect x="${(l[2]-8).toFixed(1)}" y="${(l[3]-10).toFixed(1)}" width="16" height="14" rx="3" fill="var(--red)"/>`}
+  return pose(q,1)+ex;
+};
+const figSvg=k=>FIG[k]?`<svg class="pic" viewBox="0 0 160 88" role="img" aria-label="${k}のフォーム" data-fig="${k}"><line x1="0" y1="82" x2="160" y2="82" stroke="var(--line)" stroke-width="2"/><g class="live">${frame(k,.5)}</g></svg>`:'';
+const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+const VIS=new Set();
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)VIS.add(e.target);else VIS.delete(e.target)}}):null;
+const watchFigs=()=>{VIS.clear();document.querySelectorAll('svg[data-fig]').forEach(sv=>{if(io)io.observe(sv);else VIS.add(sv)})};
+const loop=ts=>{const ph=(ts/2400)%1;for(const sv of VIS){if(!sv.isConnected){VIS.delete(sv);continue}const g=sv.querySelector('.live');if(g)g.innerHTML=frame(sv.dataset.fig,ph)}requestAnimationFrame(loop)};
+if(!RM)requestAnimationFrame(loop);
+const tipOf=n=>{for(const k of Object.keys(TIP).sort((a,b)=>b.length-a.length))if(n.includes(k))return TIP[k].concat(k);return null};
+const PH=[
+ {name:'基礎期',days:[1,2,3,5,6],ex:[['プランク','4×45秒'],['クランチ（2秒止める）','4×20回'],['レッグレイズ','4×12回'],['デッドバグ','3×左右12回'],['マウンテンクライマー','3×40秒'],['タバタ（バーピー）','20秒全力＋10秒休×8本']]},
+ {name:'強化期',days:[1,2,3,5,6],ex:[['プランク','4×60秒'],['リバースクランチ','4×15回'],['バイシクルクランチ','4×25回'],['サイドプランク','3×左右45秒'],['膝コロ（アブローラー）','4×10回'],['タバタ（バーピー）','20秒全力＋10秒休×8本']]},
+ {name:'仕上げ期',days:[1,2,3,5,6],ex:[['レッグレイズ（3秒で下ろす）','4×15回'],['膝コロ（アブローラー）','5×12回'],['重り付きクランチ','4×15回'],['サイドプランク','4×左右60秒'],['片手片足プランク','3×左右30秒'],['タバタ×2（バーピー／ジャンプスクワット）','各8本']]}
+];
+const GYM=[2,3,5];
+const WALK=[[4,2],[5,3],[6,4]];
+const walkLabel=n=>{const w=WALK[Math.min(2,Math.max(0,Math.floor((Math.max(1,n)-1)/28)))];return '朝ウォーキング'+w[0]+'km か ランニング'+w[1]+'km'};
+const HAB=[['steps',''],['pro','たんぱく質を目標量'],['kcal','目標カロリー内（−500kcal）'],['junk','お菓子・ジュース・酒なし'],['sleep','7時間以上寝る']];
+const WD='日月火水木金土';
+
+const dayIdx=k=>Math.round((parse(k)-parse(S.start))/864e5)+1;
+const phaseOf=n=>PH[Math.min(2,Math.max(0,Math.floor((Math.max(1,n)-1)/28)))];
+const isTrain=k=>phaseOf(dayIdx(k)).days.includes(parse(k).getDay());
+const score=k=>{
+  const d=S.days[k]||{};const p=phaseOf(dayIdx(k));
+  let tot=HAB.length,got=HAB.filter(h=>d[h[0]]).length;
+  if(isTrain(k)){tot+=p.ex.length;got+=p.ex.filter((e,i)=>d['e'+i]).length}
+  return got/tot;
+};
+const blockFill=b=>{
+  let sum=0;const st=parse(S.start);
+  for(let i=0;i<14;i++){const d=new Date(st);d.setDate(st.getDate()+b*14+i);sum+=score(key(d))}
+  return sum/14;
+};
+
+function drawAbs(){
+  const s=document.getElementById('abs');
+  const cells=[];
+  for(let r=0;r<3;r++)for(let c=0;c<2;c++){
+    const b=r*2+c, x=c?124:58, y=70+r*64, w=58, h=56, f=Math.min(1,blockFill(b));
+    cells.push(`<clipPath id="c${b}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/></clipPath>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="var(--skin2)"/>
+    <rect class="fill" clip-path="url(#c${b})" x="${x}" y="${y+h*(1-f)}" width="${w}" height="${h*f}" fill="var(--red)"/>
+    <rect x="${x+6}" y="${y+5}" width="${w-20}" height="8" rx="4" fill="#fff" opacity=".35"/>`);
+  }
+  s.innerHTML=`<path d="M40 20 Q120 0 200 20 L214 150 Q220 230 186 290 L54 290 Q20 230 26 150 Z" fill="var(--skin)"/>
+  <path d="M60 36 Q120 52 180 36" stroke="var(--skin2)" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <line x1="120" y1="64" x2="120" y2="270" stroke="var(--skin2)" stroke-width="3"/>
+  ${cells.join('')}
+  <path d="M70 268 Q120 250 170 268" stroke="var(--skin2)" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+}
+
+function drawStrip(){
+  const n=dayIdx(view), wkStart=Math.floor((Math.max(1,n)-1)/7)*7, st=parse(S.start);
+  let h='';
+  for(let i=0;i<14;i++){
+    const d=new Date(st);d.setDate(st.getDate()+wkStart+i);const k=key(d),sc=score(k);
+    h+=`<i class="${sc>=.99?'on':sc>0?'half':''} ${k===view?'now':''}" title="${k}"></i>`;
+  }
+  document.getElementById('strip').innerHTML=h;
+}
+
+function render(){
+  const n=dayIdx(view), p=phaseOf(n), d=S.days[view]||{}, dt=parse(view);
+  document.getElementById('dayNum').textContent=n<1?'開始前':Math.min(n,84);
+  document.getElementById('phase').textContent=n>84?'12週完了！維持期':p.name+'（'+(Math.floor((Math.max(1,n)-1)/7)+1)+'週目）';
+  document.getElementById('dateLbl').textContent=(dt.getMonth()+1)+'/'+dt.getDate()+'（'+WD[dt.getDay()]+'）';
+  const menu=document.getElementById('menu');
+  if(isTrain(view)){
+    const gym=GYM.includes(dt.getDay());CUR=[];const park=!gym&&!!d.park;
+    menu.innerHTML=(gym?'<div class="gym"><b>トレーニングルームの日</b>着いたら運動前に体重と腹囲を測って、下の「体の記録」へ。</div>':'<div class="gym home"><div class="seg"><button data-park="0" class="'+(park?'':'on')+'">家でやる</button><button data-park="1" class="'+(park?'on':'')+'">公園でやる</button></div>'+(park?'<b>公園の日</b>ジャンプありの元のメニュー。腹筋系はレジャーシートかタオルを敷いて。':'<b>家トレの日（静かなメニュー）</b>跳ばない・足音を立てない形にしてあります。マットかバスタオルを敷くとさらに静か。')+'</div>')+'<ul class="list">'+p.ex.map((e,i)=>{if(!gym){const Q0={'重り付きクランチ':'クランチ（水入りペットボトルを抱える）','マウンテンクライマー':'スロー・マウンテンクライマー（足はそっと置く）','タバタ（バーピー）':'タバタ（静かなバーピー）','タバタ×2（バーピー／ジャンプスクワット）':'タバタ×2（静かなバーピー／スクワット＋かかと上げ）'};const Q=park?{'重り付きクランチ':Q0['重り付きクランチ']}:Q0;if(Q[e[0]])e=[Q[e[0]],e[1]]}CUR[i]=e;const names=e[0].includes('タバタ×2')?(gym||park?['バーピー','ジャンプスクワット']:['静かなバーピー','スクワット＋かかと上げ']):[e[0]];const tips=names.map(tipOf).filter(Boolean);return `<li class="ex"><label><input type="checkbox" data-k="e${i}" ${d['e'+i]?'checked':''}><span class="t">${e[0]}</span><span class="r">${e[1]}</span></label><div class="how"><button class="tbtn" data-timer="${i}">タイマー開始</button><div class="pics">${tips.map(t=>`<figure>${figSvg(t[2])}<figcaption>${t[0]}</figcaption></figure>`).join('')}</div></div></li>`}).join('')+'</ul><p class="cap">セット間の休憩は30〜60秒。反動を使わず、息を吐きながら縮める。</p>';
+  }else{
+    const nx=p.days.map(x=>WD[x]).join('・');
+    menu.innerHTML=`<div class="rest">休養日（週2回）。サボりではなく、筋肉はここで育つ。朝のウォーキングと食事だけは守る。<br><span style="font-weight:500;font-size:14px">トレーニング日：${nx}曜</span></div>`;
+  }
+  watchFigs();
+  document.getElementById('habits').innerHTML=HAB.map(h=>`<li><label><input type="checkbox" data-k="${h[0]}" ${d[h[0]]?'checked':''}><span class="t">${h[0]==='steps'?walkLabel(n):h[1]}</span></label></li>`).join('')+'<p class="cap">ウォーキングは少し息が上がる速さで。距離はGoogleマップでコースを決めておくと正確。</p>';
+  drawAbs();drawStrip();
+}
+
+document.addEventListener('change',e=>{
+  const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+  if(RO){e.target.checked=!e.target.checked;return}
+  S.days[view]=S.days[view]||{};S.days[view][k]=e.target.checked;save();drawAbs();drawStrip();
+});
+const shift=n=>{const d=parse(view);d.setDate(d.getDate()+n);view=key(d);render()};
+document.getElementById('prev').onclick=()=>shift(-1);
+document.getElementById('next').onclick=()=>shift(1);
+document.getElementById('todayBtn').onclick=()=>{view=key(new Date());render()};
+let lastToday=key(new Date());
+const rollDay=()=>{const t=key(new Date());if(t!==lastToday){if(view===lastToday){view=t;render()}lastToday=t}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollDay()});
+window.addEventListener('focus',rollDay);setInterval(rollDay,60000);
+
+const bw=document.getElementById('bw'),pro=document.getElementById('pro');
+const calcPro=()=>{const w=parseFloat(bw.value);pro.textContent=w>0?Math.round(w*1.6)+'〜'+Math.round(w*2):'—';S.bw=bw.value;save()};
+bw.value=S.bw||'';bw.oninput=calcPro;calcPro();
+
+const lDate=document.getElementById('lDate');lDate.value=key(new Date());
+function drawLog(){
+  const L=S.log.slice().sort((a,b)=>a.d<b.d?-1:1);
+  document.getElementById('rows').innerHTML=L.slice().reverse().map(r=>`<tr><td>${esc(r.d.slice(5).replace('-','/'))}</td><td>${r.w?esc(r.w)+' kg':'—'}</td><td>${r.c?esc(r.c)+' cm':'—'}</td><td><button data-del="${esc(r.d)}" aria-label="${esc(r.d)}を削除">削除</button></td></tr>`).join('');
+  const dl=document.getElementById('delta');
+  const fw=L.filter(r=>r.w),fc=L.filter(r=>r.c);
+  const part=[];
+  if(fw.length>1){const v=(fw[fw.length-1].w-fw[0].w).toFixed(1);part.push('体重 '+(v>0?'+':'')+v+' kg')}
+  if(fc.length>1){const v=(fc[fc.length-1].c-fc[0].c).toFixed(1);part.push('腹囲 '+(v>0?'+':'')+v+' cm')}
+  dl.textContent=part.length?'最初の記録から　'+part.join('　'):'';
+  drawChart();
+}
+const s=document.getElementById('chart');
+function drawChart(){
+  const L=S.log.slice().sort((a,b)=>a.d<b.d?-1:1);
+  const W=s.clientWidth,H=s.clientHeight;
+  const ok=L.filter(r=>r.w).length>1||L.filter(r=>r.c).length>1;
+  document.getElementById('empty').style.display=ok?'none':'grid';
+  if(!ok||!W){s.innerHTML='';return}
+  const t0=parse(L[0].d)-0,t1=Math.max(parse(L[L.length-1].d)-0,t0+1);
+  const px=r=>40+(parse(r.d)-t0)/(t1-t0)*(W-80);
+  const line=(f,col,lab)=>{
+    const P=L.filter(r=>r[f]);if(P.length<2)return '';
+    const vs=P.map(r=>+r[f]),mn=Math.min(...vs),mx=Math.max(...vs),sp=Math.max(mx-mn,1);
+    const top=f==='w'?36:H/2+20,bot=f==='w'?H/2-14:H-24;
+    const py=v=>bot-(v-mn)/sp*(bot-top);
+    const pts=P.map(r=>px(r).toFixed(1)+','+py(+r[f]).toFixed(1)).join(' ');
+    const last=P[P.length-1];
+    return `<text x="14" y="${top-14}" font-size="13" fill="var(--sub)">${lab}</text>
+    <polyline points="${pts}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${P.map(r=>`<circle cx="${px(r)}" cy="${py(+r[f])}" r="4" fill="${col}"/>`).join('')}
+    <text x="${Math.min(px(last),W-14)}" y="${py(+last[f])-10}" text-anchor="end" font-size="14" font-family="Oswald" fill="var(--ink)">${esc(last[f])}</text>`;
+  };
+  s.innerHTML=line('w','var(--ink)','体重 kg')+line('c','var(--red)','腹囲 cm');
+}
+const ro=new ResizeObserver(drawChart);ro.observe(s);
+document.getElementById('logForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=lDate.value,w=document.getElementById('lW').value,c=document.getElementById('lWaist').value;
+  if(!d||(!w&&!c))return;
+  S.log=S.log.filter(r=>r.d!==d);S.log.push({d,w:w?(+w).toFixed(1):'',c:c?(+c).toFixed(1):''});save();
+  document.getElementById('lW').value='';document.getElementById('lWaist').value='';drawLog();
+});
+document.getElementById('rows').addEventListener('click',e=>{
+  const d=e.target.dataset&&e.target.dataset.del;if(!d)return;
+  if(RO)return;
+  S.log=S.log.filter(r=>r.d!==d);save();drawLog();
+});
+
+const st=document.getElementById('start');st.value=S.start;
+st.onchange=()=>{if(st.value){S.start=st.value;save();render()}};
+const cb=document.getElementById('confirmBox');
+document.getElementById('reset').onclick=()=>{
+  cb.innerHTML='本当に消す？ <button id="yes" class="p">消す</button> <button id="no">やめる</button>';
+  document.getElementById('yes').onclick=()=>{S={days:{},log:[],start:key(new Date())};save();st.value=S.start;bw.value='';calcPro();cb.innerHTML='';view=key(new Date());render();drawLog()};
+  document.getElementById('no').onclick=()=>{cb.innerHTML=''};
+};
+
+// ---- timer ----
+const T={seq:[],i:0,left:0,run:false,id:null,ex:-1,ac:null,mt:null,rep:0,half:0};
+const tEl=id=>document.getElementById(id);
+const TEMPO=[{n:'ゆっくり',h:1100},{n:'ふつう',h:800},{n:'はやい',h:550}];
+let tempo=1;try{const v=+localStorage.getItem('abs12tempo');if(v>=0&&v<=2)tempo=v}catch(e){}
+// sounds: short WAVs played through <audio> (works with the iPhone silent switch), Web Audio as backup
+const TONES={go:[880,.3],rest:[440,.3],count:[660,.12],up:[1040,.07],down:[620,.07],done:[1046,.7]};
+const mkWav=(f,d)=>{const sr=22050,n=Math.floor(sr*d),b=new DataView(new ArrayBuffer(44+n*2));const w=(o,s)=>{for(let i=0;i<s.length;i++)b.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');b.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,sr,true);b.setUint32(28,sr*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const t=i/sr,env=Math.min(1,i/200)*Math.exp(-4*t/d);b.setInt16(44+i*2,Math.sin(2*Math.PI*f*t)*env*0.8*32767,true)}
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+const SND={};
+try{for(const k of Object.keys(TONES)){const u=mkWav(...TONES[k]);SND[k]={els:[new Audio(u),new Audio(u)],n:0}}}catch(e){}
+let unlocked=false;
+function unlockAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{T.ac=T.ac||new (window.AudioContext||window.webkitAudioContext)();if(T.ac.state!=='running')T.ac.resume()}catch(e){}
+  if(unlocked)return;unlocked=true;
+  for(const k of Object.keys(SND))for(const a of SND[k].els){try{a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false});else{a.pause();a.muted=false}}catch(e){a.muted=false}}
+}
+function oscBeep(f,d){try{const o=T.ac.createOscillator(),g=T.ac.createGain();o.frequency.value=f;o.connect(g);g.connect(T.ac.destination);g.gain.setValueAtTime(.3,T.ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,T.ac.currentTime+d);o.start();o.stop(T.ac.currentTime+d)}catch(e){}}
+function snd(k){
+  const s=SND[k];let ok=false;
+  if(s){const a=s.els[s.n++%2];try{a.currentTime=0;const p=a.play();ok=true;if(p&&p.catch)p.catch(()=>oscBeep(...TONES[k]))}catch(e){ok=false}}
+  if(!ok&&T.ac)oscBeep(...TONES[k]);
+  if(k==='go'||k==='rest'||k==='done'){try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+}
+function buildSeq(e){
+  const nm=e[0],r=e[1],q=[];q.push({k:'prep',t:5,l:'準備'});
+  if(nm.includes('タバタ')){
+    const blocks=nm.includes('×2')?2:1;
+    for(let b=0;b<blocks;b++){for(let j=1;j<=8;j++){q.push({k:'work',t:20,l:(blocks>1?(b+1)+'種目め ':'')+j+'/8本 全力'});if(j<8)q.push({k:'rest',t:10,l:'休憩'})}if(b<blocks-1)q.push({k:'rest',t:60,l:'次の種目まで休憩'})}
+    return q;
+  }
+  const sets=+(r.match(/^(\d+)×/)||[0,1])[1],sec=r.match(/(\d+)秒/),side=r.includes('左右'),reps=+(r.match(/(\d+)回/)||[0,10])[1];
+  for(let j=1;j<=sets;j++){
+    if(sec){const t=+sec[1];if(side){q.push({k:'work',t,l:'セット'+j+'/'+sets+' 左'});q.push({k:'rest',t:5,l:'反対側へ'});q.push({k:'work',t,l:'セット'+j+'/'+sets+' 右'})}else q.push({k:'work',t,l:'セット'+j+'/'+sets})}
+    else q.push({k:'manual',t:0,reps:reps*(side?2:1),side,hold:+(nm.match(/(\d+)秒止める/)||[0,0])[1],down:+(nm.match(/(\d+)秒で下ろす/)||[0,0])[1],l:'セット'+j+'/'+sets});
+    if(j<sets)q.push({k:'rest',t:sec?30:45,l:'休憩（次はセット'+(j+1)+'）'});
+  }
+  return q;
+}
+function show(){
+  const st=T.seq[T.i];if(!st)return;
+  const big=tEl('tBig');big.className='big'+(st.k==='work'||st.k==='manual'?' work':'');
+  if(st.k==='manual'){
+    big.textContent=T.rep;
+    tEl('tStage').textContent=st.l+'　'+T.rep+' / '+st.reps+'回'+(st.side?'（'+(T.rep%2?'右':'左')+'）':'')+(T.phL?'　▶ '+T.phL+(T.phLeft?' '+T.phLeft:''):'');
+  }else{big.textContent=T.left;tEl('tStage').textContent=st.l}
+  tEl('tBar').style.width=((T.i)/T.seq.length*100)+'%';
+  tEl('tMain').textContent=T.run?'一時停止':'再開';
+  tEl('tSkip').textContent=st.k==='manual'?'セット終了':'次へ';
+  tEl('tTempo').hidden=st.k!=='manual';
+  document.querySelectorAll('[data-tempo]').forEach(b=>b.classList.toggle('on',+b.dataset.tempo===tempo));
+}
+const pat=st=>{const h=TEMPO[tempo].h,p=[{snd:'up',l:'上げる',ms:h}];if(st.hold)p.push({snd:'count',l:'止める',sec:st.hold});p.push(st.down?{snd:'down',l:'ゆっくり下ろす',sec:st.down}:{snd:'down',l:'下ろす',ms:h});return p};
+function runPhase(){
+  clearTimeout(T.mt);const st=T.seq[T.i];if(!st||st.k!=='manual'||!T.run)return;
+  const ph=pat(st)[T.half];if(!ph){nextPhase();return}
+  snd(ph.snd);T.phL=ph.l;T.phLeft=ph.sec||0;show();
+  if(ph.sec){let k=ph.sec;const step=()=>{if(!T.run)return;k--;T.phLeft=k;if(k>0){snd('count');show();T.mt=setTimeout(step,1000)}else nextPhase()};T.mt=setTimeout(step,1000)}
+  else T.mt=setTimeout(nextPhase,ph.ms);
+}
+function nextPhase(){
+  const st=T.seq[T.i];if(!st)return;
+  T.half++;
+  if(T.half>=pat(st).length){T.half=0;T.rep++;show();if(T.rep>=st.reps){T.phL='';T.mt=setTimeout(()=>enter(T.i+1),600);return}}
+  runPhase();
+}
+const metro=runPhase;
+function enter(i){
+  clearTimeout(T.mt);
+  if(i>=T.seq.length){finish();return}
+  T.i=i;const st=T.seq[i];T.left=st.t;T.rep=0;T.half=0;T.phL='';T.phLeft=0;
+  snd(st.k==='rest'||st.k==='prep'?'rest':'go');show();
+  if(st.k==='manual')T.mt=setTimeout(metro,900);
+}
+function tick(){
+  const st=T.seq[T.i];if(!T.run||!st||st.k==='manual')return;
+  T.left--;if(T.left>0&&T.left<=3)snd('count');
+  if(T.left<=0)enter(T.i+1);else show();
+}
+function finish(){
+  clearInterval(T.id);clearTimeout(T.mt);T.run=false;snd('done');
+  tEl('tStage').textContent=RO?'完了！':'完了！チェックを入れました';tEl('tBig').textContent='OK';tEl('tBar').style.width='100%';tEl('tMain').textContent='閉じる';tEl('tSkip').textContent='次へ';tEl('tTempo').hidden=true;T.i=T.seq.length;
+  if(!RO){S.days[view]=S.days[view]||{};S.days[view]['e'+T.ex]=true;save();}
+  const cb=document.querySelector('[data-k="e'+T.ex+'"]');if(cb)cb.checked=true;drawAbs();drawStrip();
+}
+function start(i){
+  const e=CUR[i];if(!e)return;
+  unlockAudio();
+  T.ex=i;T.seq=buildSeq(e);T.run=true;tEl('tName').textContent=e[0];
+  tEl('timer').classList.add('open');clearInterval(T.id);T.id=setInterval(tick,1000);enter(0);
+}
+function closeT(){clearInterval(T.id);clearTimeout(T.mt);T.run=false;tEl('timer').classList.remove('open')}
+document.addEventListener('click',e=>{const pk=e.target.closest&&e.target.closest('[data-park]');if(pk&&!RO){S.days[view]=S.days[view]||{};S.days[view].park=pk.dataset.park==='1';save();render();return}
+  const tp=e.target.closest&&e.target.closest('[data-tempo]');if(tp){tempo=+tp.dataset.tempo;try{localStorage.setItem('abs12tempo',String(tempo))}catch(err){}show();return}
+  const b=e.target.closest&&e.target.closest('[data-timer]');if(b)start(+b.dataset.timer)});
+tEl('tMain').onclick=()=>{
+  unlockAudio();
+  if(T.i>=T.seq.length){closeT();return}
+  T.run=!T.run;show();
+  if(T.run&&T.seq[T.i].k==='manual')T.mt=setTimeout(metro,300);else clearTimeout(T.mt);
+};
+tEl('tSkip').onclick=()=>{unlockAudio();if(T.i<T.seq.length){T.run=true;enter(T.i+1)}};
+tEl('tClose').onclick=closeT;
+
+// ---- shared progress (Supabase) ----
+const clean=v=>{
+  const o={days:{},log:[],start:S.start,bw:''};if(!v||typeof v!=='object')return o;
+  if(typeof v.start==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.start))o.start=v.start;
+  if(v.days&&typeof v.days==='object')for(const k of Object.keys(v.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))continue;const d=v.days[k];if(!d||typeof d!=='object')continue;const x={};for(const f of Object.keys(d))if(/^[a-z0-9]{1,8}$/.test(f))x[f]=d[f]===true;o.days[k]=x}
+  if(Array.isArray(v.log))for(const r of v.log){if(r&&typeof r.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.d)){const n=x=>{const f=parseFloat(x);return f>0&&f<500?f.toFixed(1):''};o.log.push({d:r.d,w:n(r.w),c:n(r.c)})}}
+  if(typeof v.bw==='string'||typeof v.bw==='number'){const f=parseFloat(v.bw);o.bw=f>0&&f<500?String(f):''}
+  return o;
+};
+const adopt=o=>{S.start=o.start;S.days=o.days;S.log=o.log;S.bw=o.bw;st.value=S.start;bw.value=S.bw||'';calcPro();render();drawLog()};
+const fetchRemote=async()=>{const r=await DB.from('progress').select('data').eq('id',1).maybeSingle();if(r.error)throw r.error;return r.data?clean(r.data.data):null};
+(async()=>{
+  const cfg=window.ABS_CONFIG||{};
+  if(!cfg.url||!cfg.key||!window.supabase)return;
+  try{
+    DB=window.supabase.createClient(cfg.url,cfg.key);
+    const ses=(await DB.auth.getSession()).data.session;
+    OWN=!!ses;
+    document.getElementById('authBox').hidden=false;
+    document.getElementById('loginForm').hidden=OWN;
+    document.getElementById('logoutRow').hidden=!OWN;
+    if(!OWN){
+      RO=true;document.body.classList.add('ro');document.getElementById('roBar').hidden=false;
+      const load=async()=>{try{const r=await fetchRemote();if(r){adopt(r);document.getElementById('roMsg').textContent='1分ごとに自動で更新されます。'}else document.getElementById('roMsg').textContent='まだ記録がありません。'}catch(e){document.getElementById('roMsg').textContent='進捗を読み込めませんでした。'}};
+      await load();setInterval(load,60000);
+    }else{
+      document.getElementById('shareBar').hidden=false;
+      const r=await fetchRemote();
+      if(r){const m={start:r.start,days:Object.assign({},r.days),log:r.log.slice(),bw:S.bw||r.bw};
+        for(const k of Object.keys(S.days))m.days[k]=Object.assign({},m.days[k]||{},S.days[k]);
+        for(const l of S.log){m.log=m.log.filter(x=>x.d!==l.d);m.log.push(l)}
+        adopt(m);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+      pushRemote();
+    }
+  }catch(e){setSync('クラウドにつながりません（この端末には保存済み）')}
+})();
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const msg=document.getElementById('loginMsg');
+  if(!DB){msg.textContent='設定がまだです';return}
+  msg.textContent='ログイン中…';
+  const r=await DB.auth.signInWithPassword({email:document.getElementById('lgEmail').value,password:document.getElementById('lgPass').value});
+  if(r.error){msg.textContent='ログインできませんでした';return}
+  location.reload();
+});
+document.getElementById('logout').onclick=async()=>{if(DB)await DB.auth.signOut();location.reload()};
+
+render();drawLog();
+}
+</script>
+</body>
+</html>
