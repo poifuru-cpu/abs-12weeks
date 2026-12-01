@@ -60,6 +60,20 @@ h1{font-size:clamp(30px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px);margin-botto
 [hidden]{display:none!important}
 .ro .list input{pointer-events:none}.ro #logForm,.ro .foot,.ro td button,.ro .form+.cap{display:none}
 .seg{display:flex;gap:6px;margin-bottom:8px}.seg button{min-height:38px;font-size:14px;padding:0 14px;border-radius:99px;border-width:1.5px}.seg button.on{background:var(--ink);color:var(--bg)}.ro .seg{display:none}
+.prot{background:var(--card);border-radius:16px;padding:16px}
+.prot h3{display:flex;justify-content:space-between;align-items:baseline}
+.pbig{display:flex;align-items:baseline;gap:6px;margin:4px 0 8px}.pbig .num{font-size:44px;line-height:1;color:var(--red)}.pbig span:last-child{color:var(--sub);font-size:15px}
+.pbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--red);border-radius:6px;transition:width .4s}
+.pbar.done i{background:#1a9e55}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{min-height:38px;padding:0 12px;font-size:14px;border-radius:99px;border-width:1.5px;background:var(--bg)}
+.chip b{font-family:Oswald;color:var(--red);margin-left:4px}
+.pform{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.pform input{min-height:40px;padding:0 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px "Noto Sans JP"}
+.pform #pName{flex:1 1 140px}.pform #pG{width:80px}
+.plist{list-style:none;margin:10px 0 0;padding:0;font-size:14px}.plist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.plist li span:first-child{flex:1}.plist .g{font-family:Oswald;white-space:nowrap}
+.plist button{min-height:30px;padding:0 10px;font-size:13px;border-width:1.5px}
+.ro .chips,.ro .pform,.ro .plist button{display:none}
 .how{padding:0 0 14px 0;font-size:14px;color:var(--sub)}.how p{margin:0 0 6px}.how a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;margin:0 6px 6px 0;border-radius:99px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}.how a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .list .r{font-family:Oswald;font-weight:500;white-space:nowrap;color:var(--sub)}
 .list input:checked~.t{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
@@ -110,7 +124,7 @@ td button{min-height:32px;padding:0 10px;font-size:13px;border-width:1.5px}
 
 <section class="band top">
 <div class="wrap">
-<div class="robar" id="roBar" hidden><b>友達の進捗を見ています（閲覧のみ）</b><span id="roMsg">読み込み中…</span></div>
+<div class="robar" id="roBar" hidden><b>はるとの進捗を見ています（閲覧のみ）</b><span id="roMsg">読み込み中…</span></div>
 <div class="sharebar" id="shareBar" hidden>記録はクラウドに保存され、このページのリンクを開いた人は誰でも見られます。<span id="sync"></span></div>
 <h1>腹筋を割る12週間<span style="color:var(--red)">・本気</span></h1>
 <div class="hero">
@@ -128,6 +142,7 @@ td button{min-height:32px;padding:0 10px;font-size:13px;border-width:1.5px}
       <h3>毎日の習慣</h3>
       <ul class="list" id="habits"></ul>
     </div>
+    <div class="sec prot" id="protBox"></div>
     <div class="nav">
       <button id="prev" aria-label="前の日">← 前日</button>
       <button id="todayBtn">今日</button>
@@ -211,9 +226,9 @@ td button{min-height:32px;padding:0 10px;font-size:13px;border-width:1.5px}
 const KEY='abs12v1';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
 let S=load();
-S.days=S.days||{};S.log=S.log||[];
+S.days=S.days||{};S.log=S.log||[];S.prot=S.prot||{};
 let DB=null,OWN=true,RO=false,SYNC={busy:false,again:false,t:null};
-const pushRemote=async()=>{if(!DB||!OWN||RO)return;if(SYNC.busy){SYNC.again=true;return}SYNC.busy=true;try{const r=await DB.from('progress').upsert({id:1,data:{start:S.start,days:S.days,log:S.log,bw:S.bw||''},updated_at:new Date().toISOString()});if(r.error)throw r.error;setSync('同期済み')}catch(e){setSync('同期できませんでした（この端末には保存済み）')}SYNC.busy=false;if(SYNC.again){SYNC.again=false;pushRemote()}};
+const pushRemote=async()=>{if(!DB||!OWN||RO)return;if(SYNC.busy){SYNC.again=true;return}SYNC.busy=true;try{const r=await DB.from('progress').upsert({id:1,data:{start:S.start,days:S.days,log:S.log,bw:S.bw||'',prot:S.prot},updated_at:new Date().toISOString()});if(r.error)throw r.error;setSync('同期済み')}catch(e){setSync('同期できませんでした（この端末には保存済み）')}SYNC.busy=false;if(SYNC.again){SYNC.again=false;pushRemote()}};
 const setSync=t=>{const el=document.getElementById('sync');if(el)el.textContent=t};
 const save=()=>{if(RO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(DB&&OWN){clearTimeout(SYNC.t);setSync('保存中…');SYNC.t=setTimeout(()=>{SYNC.t=null;pushRemote()},800)}};
 const pad=n=>String(n).padStart(2,'0');
@@ -355,9 +370,40 @@ function render(){
   }
   watchFigs();
   document.getElementById('habits').innerHTML=HAB.map(h=>`<li><label><input type="checkbox" data-k="${h[0]}" ${d[h[0]]?'checked':''}><span class="t">${h[0]==='steps'?walkLabel(n):h[1]}</span></label></li>`).join('')+'<p class="cap">ウォーキングは少し息が上がる速さで。距離はGoogleマップでコースを決めておくと正確。</p>';
-  drawAbs();drawStrip();
+  drawAbs();drawStrip();drawProt();
 }
 
+
+// ---- protein tracker ----
+const FOODS=[['卵1個',6],['納豆',7],['サラダチキン',22],['鶏むね100g',23],['ツナ缶',12],['豆腐半丁',10],['ギリシャヨーグルト',10],['プロテイン',20],['牛乳200ml',7],['ご飯1杯',4]];
+const protTarget=()=>{const w=parseFloat(S.bw);return w>0?Math.round(w*1.6):0};
+function drawProt(){
+  const box=document.getElementById('protBox');if(!box)return;
+  const L=(S.prot&&S.prot[view])||[],tot=L.reduce((a,b)=>a+b.g,0),tg=protTarget(),pct=tg?Math.min(100,tot/tg*100):0,done=tg&&tot>=tg;
+  box.innerHTML=`<h3>たんぱく質 <span class="cap" style="margin:0">${tg?'目標 '+tg+'〜'+Math.round(parseFloat(S.bw)*2)+'g':''}</span></h3>
+  <div class="pbig"><span class="num">${Math.round(tot)}</span><span>/ ${tg||'—'} g</span></div>
+  <div class="pbar ${done?'done':''}"><i style="width:${pct}%"></i></div>
+  <p class="cap">${tg?(done?'目標達成！「たんぱく質を目標量」にチェックを入れました':'あと '+Math.ceil(tg-tot)+'g'):'下の「食事のルール」に体重を入れると目標が出ます'}</p>
+  <div class="chips">${FOODS.map((f,i)=>`<button class="chip" data-food="${i}">${f[0]}<b>+${f[1]}</b></button>`).join('')}</div>
+  <form class="pform" id="pForm"><input id="pName" placeholder="商品名（任意）" maxlength="30"><input id="pG" type="number" inputmode="decimal" step="0.1" min="0.1" max="200" placeholder="g" aria-label="たんぱく質 g"><button type="submit">追加</button></form>
+  ${L.length?'<ul class="plist">'+L.map((x,i)=>`<li><span>${esc(x.n||'（名前なし）')}</span><span class="g">${x.g}g</span><button data-pdel="${i}" aria-label="削除">×</button></li>`).join('')+'</ul>':''}`;
+}
+function addProt(n,g){
+  if(RO||!(g>0))return;
+  S.prot=S.prot||{};(S.prot[view]=S.prot[view]||[]).push({n:String(n).slice(0,30),g:Math.round(g*10)/10});
+  const tg=protTarget(),tot=S.prot[view].reduce((a,b)=>a+b.g,0);
+  if(tg&&tot>=tg){S.days[view]=S.days[view]||{};if(!S.days[view].pro){S.days[view].pro=true;const cb=document.querySelector('[data-k="pro"]');if(cb)cb.checked=true;drawAbs();drawStrip()}}
+  save();drawProt();
+}
+document.addEventListener('click',e=>{
+  const f=e.target.closest&&e.target.closest('[data-food]');if(f){const x=FOODS[+f.dataset.food];if(x)addProt(x[0],x[1]);return}
+  const d=e.target.closest&&e.target.closest('[data-pdel]');if(d&&!RO){const L=S.prot[view]||[];L.splice(+d.dataset.pdel,1);if(!L.length)delete S.prot[view];save();drawProt()}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='pForm')return;e.preventDefault();
+  const g=parseFloat(document.getElementById('pG').value),n=document.getElementById('pName').value.trim();
+  if(g>0&&g<=200)addProt(n,g);
+});
 document.addEventListener('change',e=>{
   const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
   if(RO){e.target.checked=!e.target.checked;return}
@@ -373,7 +419,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)rollDay()}
 window.addEventListener('focus',rollDay);setInterval(rollDay,60000);
 
 const bw=document.getElementById('bw'),pro=document.getElementById('pro');
-const calcPro=()=>{const w=parseFloat(bw.value);pro.textContent=w>0?Math.round(w*1.6)+'〜'+Math.round(w*2):'—';S.bw=bw.value;save()};
+const calcPro=()=>{const w=parseFloat(bw.value);pro.textContent=w>0?Math.round(w*1.6)+'〜'+Math.round(w*2):'—';S.bw=bw.value;save();if(typeof drawProt==='function')drawProt()};
 bw.value=S.bw||'';bw.oninput=calcPro;calcPro();
 
 const lDate=document.getElementById('lDate');lDate.value=key(new Date());
@@ -430,7 +476,7 @@ st.onchange=()=>{if(st.value){S.start=st.value;save();render()}};
 const cb=document.getElementById('confirmBox');
 document.getElementById('reset').onclick=()=>{
   cb.innerHTML='本当に消す？ <button id="yes" class="p">消す</button> <button id="no">やめる</button>';
-  document.getElementById('yes').onclick=()=>{S={days:{},log:[],start:key(new Date())};save();st.value=S.start;bw.value='';calcPro();cb.innerHTML='';view=key(new Date());render();drawLog()};
+  document.getElementById('yes').onclick=()=>{S={days:{},log:[],prot:{},start:key(new Date())};save();st.value=S.start;bw.value='';calcPro();cb.innerHTML='';view=key(new Date());render();drawLog()};
   document.getElementById('no').onclick=()=>{cb.innerHTML=''};
 };
 
@@ -543,14 +589,15 @@ tEl('tClose').onclick=closeT;
 
 // ---- shared progress (Supabase) ----
 const clean=v=>{
-  const o={days:{},log:[],start:S.start,bw:''};if(!v||typeof v!=='object')return o;
+  const o={days:{},log:[],start:S.start,bw:'',prot:{}};if(!v||typeof v!=='object')return o;
   if(typeof v.start==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.start))o.start=v.start;
   if(v.days&&typeof v.days==='object')for(const k of Object.keys(v.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k))continue;const d=v.days[k];if(!d||typeof d!=='object')continue;const x={};for(const f of Object.keys(d))if(/^[a-z0-9]{1,8}$/.test(f))x[f]=d[f]===true;o.days[k]=x}
   if(Array.isArray(v.log))for(const r of v.log){if(r&&typeof r.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.d)){const n=x=>{const f=parseFloat(x);return f>0&&f<500?f.toFixed(1):''};o.log.push({d:r.d,w:n(r.w),c:n(r.c)})}}
+  if(v.prot&&typeof v.prot==='object')for(const k of Object.keys(v.prot)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(v.prot[k]))continue;o.prot[k]=v.prot[k].slice(0,40).filter(x=>x&&typeof x==='object').map(x=>({n:String(x.n||'').slice(0,30),g:Math.max(0,Math.min(200,Math.round((parseFloat(x.g)||0)*10)/10))})).filter(x=>x.g>0)}
   if(typeof v.bw==='string'||typeof v.bw==='number'){const f=parseFloat(v.bw);o.bw=f>0&&f<500?String(f):''}
   return o;
 };
-const adopt=o=>{S.start=o.start;S.days=o.days;S.log=o.log;S.bw=o.bw;st.value=S.start;bw.value=S.bw||'';calcPro();render();drawLog()};
+const adopt=o=>{S.start=o.start;S.days=o.days;S.log=o.log;S.bw=o.bw;S.prot=o.prot||{};st.value=S.start;bw.value=S.bw||'';calcPro();render();drawLog()};
 const fetchRemote=async()=>{const r=await DB.from('progress').select('data').eq('id',1).maybeSingle();if(r.error)throw r.error;return r.data?clean(r.data.data):null};
 (async()=>{
   const cfg=window.ABS_CONFIG||{};
@@ -569,7 +616,7 @@ const fetchRemote=async()=>{const r=await DB.from('progress').select('data').eq(
     }else{
       document.getElementById('shareBar').hidden=false;
       const r=await fetchRemote();
-      if(r){const m={start:r.start,days:Object.assign({},r.days),log:r.log.slice(),bw:S.bw||r.bw};
+      if(r){const m={start:r.start,days:Object.assign({},r.days),log:r.log.slice(),bw:S.bw||r.bw,prot:Object.assign({},r.prot,S.prot)};
         for(const k of Object.keys(S.days))m.days[k]=Object.assign({},m.days[k]||{},S.days[k]);
         for(const l of S.log){m.log=m.log.filter(x=>x.d!==l.d);m.log.push(l)}
         adopt(m);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
